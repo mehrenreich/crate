@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crate · TIDAL → USB</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314b8a6'/><path d='M9 12h14v11a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z' fill='%23fff'/><path d='M12 7h8v5h-8z' fill='%23fff' opacity='.7'/></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- Login -->
+  <div id="login" class="login hidden">
+    <div class="login-card">
+      <div class="brand big"><span class="logo"></span><span>Crate</span></div>
+      <p class="muted">Deine TIDAL-Sammlung als MP3 auf den USB-Stick – fürs Auto.</p>
+      <div id="login-body">
+        <button class="btn primary lg" id="login-btn">Mit TIDAL anmelden</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App -->
+  <div id="app" class="hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="logo"></span><span>Crate</span></div>
+      <nav>
+        <div class="nav-label">Bibliothek</div>
+        <a href="#/albums" data-nav="albums"><i class="ic ic-album"></i>Alben<span class="count" data-count="albums"></span></a>
+        <a href="#/playlists" data-nav="playlists"><i class="ic ic-playlist"></i>Playlists<span class="count" data-count="playlists"></span></a>
+        <a href="#/artists" data-nav="artists"><i class="ic ic-artist"></i>Künstler<span class="count" data-count="artists"></span></a>
+        <a href="#/tracks" data-nav="tracks"><i class="ic ic-track"></i>Titel<span class="count" data-count="tracks"></span></a>
+        <div class="nav-label">Entdecken</div>
+        <a href="#/ai" data-nav="ai" class="nav-ai"><i class="ic ic-spark"></i>KI-Tipps</a>
+        <div class="nav-label">USB</div>
+        <a href="#/buckets" data-nav="buckets"><i class="ic ic-bucket"></i>Buckets</a>
+        <a href="#/downloads" data-nav="downloads"><i class="ic ic-download"></i>Downloads<span class="badge hidden" id="jobs-badge"></span></a>
+        <a href="#/settings" data-nav="settings"><i class="ic ic-settings"></i>Einstellungen</a>
+      </nav>
+      <div class="sidebar-foot">
+        <div id="mini-buckets"></div>
+        <div class="user"><span class="avatar" id="user-avatar"></span><span id="user-name" class="ellipsis"></span></div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="icon-btn back hidden" id="back-btn" title="Zurück">‹</button>
+        <h1 id="view-title"></h1>
+        <div class="spacer"></div>
+        <div class="search hidden" id="search-wrap">
+          <input id="search" type="search" placeholder="Suchen …" autocomplete="off">
+        </div>
+        <select id="sort" class="hidden">
+          <option value="added">Zuletzt hinzugefügt</option>
+          <option value="title">Titel A–Z</option>
+          <option value="artist">Künstler A–Z</option>
+        </select>
+        <button class="icon-btn hidden" id="refresh-btn" title="Aus TIDAL neu laden">↻</button>
+      </header>
+      <section id="view"></section>
+    </main>
+
+    <div class="tray" id="tray">
+      <div class="tray-info">
+        <strong id="tray-count">0 ausgewählt</strong>
+        <span class="muted" id="tray-est"></span>
+      </div>
+      <div class="tray-actions">
+        <button class="btn ghost" id="tray-clear">Auswahl aufheben</button>
+        <select id="tray-bucket"></select>
+        <button class="btn primary" id="tray-go">In Bucket laden</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toasts"></div>
+  <script src="/static/app.js"></script>
+  <script src="/static/usb.js"></script>
+</body>
+</html>

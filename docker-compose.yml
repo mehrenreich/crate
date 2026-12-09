@@ -1,0 +1,15 @@
+services:
+  crate:
+    build: .
+    container_name: tidal-usb-copy
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data
+    environment:
+      # Dateien in ./data gehören diesem Benutzer (für das Kopieren auf den USB-Stick)
+      - PUID=1000
+      - PGID=1000
+      # KI-Tipps: Key am einfachsten in der Web-UI eintragen (Einstellungen); alternativ hier per .env
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    restart: unless-stopped
