@@ -1,7 +1,7 @@
 services:
   crate:
     build: .
-    container_name: tidal-usb-copy
+    container_name: crate
     ports:
       - "8080:8080"
     volumes:
